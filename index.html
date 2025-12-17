@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kaizen Inner Circle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(23, 23, 23, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(64, 64, 64, 0.5);
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.active {
+            max-height: 200px;
+            opacity: 1;
+        }
+        /* Custom Noise Background */
+        .bg-noise {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-white antialiased selection:bg-red-600 selection:text-white relative">
+
+    <div class="absolute top-0 left-0 w-full h-[150vh] overflow-hidden z-0 pointer-events-none">
+        
+        <div class="absolute top-[-300px] left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] opacity-60"
+             style="background: radial-gradient(circle, rgba(220,38,38,0.3) 0%, rgba(0,0,0,0) 70%);">
+        </div>
+        
+        <div class="absolute top-[400px] right-[-200px] w-[800px] h-[800px] opacity-40"
+             style="background: radial-gradient(circle, rgba(127,29,29,0.3) 0%, rgba(0,0,0,0) 70%);">
+        </div>
+
+        <div class="absolute top-[100px] left-[-200px] w-[600px] h-[600px] opacity-30"
+             style="background: radial-gradient(circle, rgba(220,38,38,0.2) 0%, rgba(0,0,0,0) 70%);">
+        </div>
+
+    </div>
+
+    <div class="fixed inset-0 bg-noise opacity-20 pointer-events-none z-[1]"></div>
+
+    <div class="relative z-10">
+
+        <nav class="absolute top-0 w-full z-50 px-6 py-6 flex justify-center max-w-7xl mx-auto left-0 right-0">
+             <img src="https://perspective.imgix.net/68c46f94cff7fd003ccc6910.png?auto=format,compress&dpr=2&fit=crop&h=40&q=80" 
+                  alt="Kaizen Inner Circle Logo" 
+                  class="h-8 md:h-10 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity">
+        </nav>
+
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-32 pb-20 max-w-6xl mx-auto">
+            <p class="text-red-500 font-bold tracking-widest uppercase text-sm md:text-base mb-6">
+                For Ambitious Individuals Who Want to Turn Their Skills Into a Profitable Business
+            </p>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 text-transparent bg-clip-text bg-gradient-to-br from-white to-neutral-500 max-w-5xl">
+                Build a $10K+/Month Business Using the Skills You Already Have—Even If You're Starting From Scratch
+            </h1>
+
+            <p class="text-lg md:text-xl text-neutral-400 max-w-3xl mb-12 font-light">
+                Without burning out from "grind culture," risking everything on untested business models, or waiting years to see real results
+            </p>
+
+            <div class="w-full max-w-4xl aspect-video bg-neutral-900 rounded-2xl border border-neutral-800 shadow-2xl flex items-center justify-center mb-12 relative overflow-hidden group cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-tr from-neutral-800 to-neutral-900 opacity-50"></div>
+                <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500 z-10">
+                    <i data-lucide="play" class="w-8 h-8 text-white fill-current ml-1"></i>
+                </div>
+                <p class="absolute bottom-8 text-neutral-400 text-sm font-medium tracking-wide">Watch the Free Training</p>
+            </div>
+
+            <button class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(220,38,38,0.3)] flex items-center gap-2">
+                Join The Kaizen Inner Circle
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </section>
+
+        <section class="py-20 md:py-32 px-6 max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">
+                What if everything you've been told about building a business is <span class="text-red-500">backwards?</span>
+            </h2>
+            <div class="prose prose-lg mx-auto text-neutral-400 leading-relaxed max-w-3xl">
+                <p class="mb-8">
+                    Let me guess… You're sitting on skills that could be worth thousands per month, but you're stuck trading time for money. Maybe you're freelancing for peanuts, trapped in a 9-5 that doesn't value your expertise, or drowning in business models that promise the world but deliver nothing.
+                </p>
+                <p class="mb-12">
+                   You know you're capable of more. You see people no smarter than you building six-figure businesses from their laptops.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 my-16 text-left">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold text-white mb-6">But every time you try to level up, you hit the same walls:</h3>
+                    
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-red-500 shrink-0 mt-1"></i>
+                        <p class="text-neutral-300">Overwhelming advice that contradicts itself</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-red-500 shrink-0 mt-1"></i>
+                        <p class="text-neutral-300">"Hustle harder" gurus pushing 16-hour days</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-red-500 shrink-0 mt-1"></i>
+                        <p class="text-neutral-300">Complex business models that require skills you don't have</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-red-500 shrink-0 mt-1"></i>
+                        <p class="text-neutral-300">That nagging fear you're not "ready" to charge what you're worth</p>
+                    </div>
+                </div>
+                
+                <div class="glass-panel p-8 rounded-2xl flex flex-col justify-center text-center">
+                    <h3 class="text-xl text-red-500 font-bold uppercase tracking-wide mb-4">Here's the truth nobody's telling you:</h3>
+                    <p class="text-2xl text-white font-medium leading-relaxed">
+                        You don't need another business model. You need a framework that turns <span class="underline decoration-red-500 underline-offset-4">YOUR</span> existing skills into consistent $10K+ months.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">But Here's What Changes <span class="text-red-500">Everything...</span></h2>
+                <p class="text-neutral-400 text-xl">There's a new proven framework that's helped:</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="glass-panel p-8 rounded-2xl flex flex-col items-center text-center hover:bg-neutral-900 transition-colors">
+                    <i data-lucide="trending-up" class="w-12 h-12 text-red-500 mb-6"></i>
+                    <p class="text-neutral-300">"A lost, broke 18-year-old" build a six-figure income by age 20</p>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl flex flex-col items-center text-center hover:bg-neutral-900 transition-colors">
+                    <i data-lucide="target" class="w-12 h-12 text-red-500 mb-6"></i>
+                    <p class="text-neutral-300">Freelancers escape the "glorified employee" trap and scale to $12K+ months</p>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl flex flex-col items-center text-center hover:bg-neutral-900 transition-colors">
+                    <i data-lucide="layers" class="w-12 h-12 text-red-500 mb-6"></i>
+                    <p class="text-neutral-300">Complete beginners transform "unmarketable" skills into thriving businesses</p>
+                </div>
+            </div>
+
+            <p class="text-center text-2xl font-light text-neutral-300 mb-16">
+                This isn't about working harder. It's about working smarter with what you already have.
+            </p>
+
+            <div class="bg-neutral-900/50 rounded-3xl p-8 md:p-12 border border-neutral-800">
+                <h3 class="text-2xl md:text-3xl font-bold text-center mb-10">
+                    The <span class="text-red-500">Kaizen Inner Circle</span> is the only coaching program that shows you exactly how to:
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-10 max-w-4xl mx-auto">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-red-900/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-red-500"></i>
+                        </div>
+                        <p class="text-lg text-neutral-200">Identify your hidden million-dollar skills</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-red-900/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-red-500"></i>
+                        </div>
+                        <p class="text-lg text-neutral-200">Package skills into irresistible offers</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-red-900/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-red-500"></i>
+                        </div>
+                        <p class="text-lg text-neutral-200">Scale from your first $1,000 to $10K+ months</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-red-900/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-red-500"></i>
+                        </div>
+                        <p class="text-lg text-neutral-200">Systemize so you work less while earning more</p>
+                    </div>
+                </div>
+
+                <p class="text-center text-neutral-400 italic border-t border-neutral-800 pt-8">
+                    All using our revolutionary Skill-to-Profit Framework—the same system that's generated over $1.2 million for our founder and transformed hundreds of lives.
+                </p>
+            </div>
+        </section>
+
+        <div class="relative py-16 px-8 md:px-16 text-center border-y border-neutral-800 bg-neutral-900/30">
+            <div class="absolute top-8 left-1/2 -translate-x-1/2 text-red-500/10">
+                <i data-lucide="quote" width="60" height="60" class="fill-current"></i>
+            </div>
+            <p class="text-xl md:text-3xl font-medium leading-relaxed italic text-neutral-200 relative z-10 max-w-4xl mx-auto">
+                "I turned a skill I didn't think I could profit from into my own business. Replacing my income and ditching my 9-5 has given me so much freedom."
+            </p>
+            <div class="mt-8 flex items-center justify-center gap-2">
+                <div class="h-px w-8 bg-red-500"></div>
+                <p class="text-red-500 font-bold uppercase tracking-widest text-sm">Adam Hurst, Inner Circle Member</p>
+                <div class="h-px w-8 bg-red-500"></div>
+            </div>
+        </div>
+
+        <section class="py-20 px-6 max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">We Don't Teach Business Models.<br/>We Teach You How To Monetize <span class="text-red-500">YOU</span>.</h2>
+                <p class="text-neutral-400 text-lg">
+                    Forget everything you've been told about "10x-ing" your life overnight. The Kaizen philosophy is about making small, strategic moves that compound into massive results. While others burn out chasing instant success, our members build sustainable empires.
+                </p>
+            </div>
+
+            <h3 class="text-center text-2xl font-bold mb-12">How?</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-panel p-8 rounded-2xl hover:border-red-900/50 transition-colors">
+                    <i data-lucide="target" class="w-8 h-8 text-red-500 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">1. Play to Your Strengths</h4>
+                    <p class="text-neutral-400">Stop trying to be someone else. We help you monetize what makes YOU unique.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl hover:border-red-900/50 transition-colors">
+                    <i data-lucide="layers" class="w-8 h-8 text-red-500 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">2. Stack Your Skills</h4>
+                    <p class="text-neutral-400">Combine complementary abilities (like content + teaching) to multiply your income potential.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl hover:border-red-900/50 transition-colors">
+                    <i data-lucide="trending-up" class="w-8 h-8 text-red-500 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">3. Start Where You Are</h4>
+                    <p class="text-neutral-400">Don't try to make $10K tomorrow. Make your first $100, then scale systematically.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl hover:border-red-900/50 transition-colors">
+                    <i data-lucide="heart" class="w-8 h-8 text-red-500 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">4. Love the Process</h4>
+                    <p class="text-neutral-400">Success isn't about grinding—it's about finding joy in building something meaningful.</p>
+                </div>
+            </div>
+
+            <p class="text-center text-lg text-neutral-300 mt-12 max-w-2xl mx-auto">
+                This counter-intuitive approach is why our members succeed where others fail. No burnout. No overwhelm. Just consistent, profitable progress.
+            </p>
+        </section>
+
+        <section class="py-20 px-6 max-w-5xl mx-auto">
+            <div class="glass-panel p-8 md:p-12 rounded-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">"Okay, But What Exactly Do I Get?"</h2>
+                    <p class="text-red-500 text-lg uppercase tracking-wide font-semibold">(Everything You Need, Nothing You Don't...)</p>
+                </div>
+
+                <div class="grid gap-6">
+                    <div class="flex items-start md:items-center gap-6 p-6 bg-neutral-950/50 rounded-xl border border-neutral-800 hover:border-red-900/50 transition-all">
+                        <div class="bg-neutral-900 p-3 rounded-lg text-red-500 shrink-0">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Complete Skill-to-Profit System</h4>
+                            <p class="text-neutral-400">Step-by-step frameworks for turning any skill into a profitable business</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start md:items-center gap-6 p-6 bg-neutral-950/50 rounded-xl border border-neutral-800 hover:border-red-900/50 transition-all">
+                        <div class="bg-neutral-900 p-3 rounded-lg text-red-500 shrink-0">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Weekly Live Coaching Calls</h4>
+                            <p class="text-neutral-400">Direct access to expert coaches who've been where you are</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start md:items-center gap-6 p-6 bg-neutral-950/50 rounded-xl border border-neutral-800 hover:border-red-900/50 transition-all">
+                        <div class="bg-neutral-900 p-3 rounded-lg text-red-500 shrink-0">
+                            <i data-lucide="calculator" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Skill Calculator</h4>
+                            <p class="text-neutral-400">Our proprietary tool that reveals your hidden profit potential</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start md:items-center gap-6 p-6 bg-neutral-950/50 rounded-xl border border-neutral-800 hover:border-red-900/50 transition-all">
+                        <div class="bg-neutral-900 p-3 rounded-lg text-red-500 shrink-0">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">24/7 Community Access</h4>
+                            <p class="text-neutral-400">Connect with ambitious entrepreneurs building alongside you</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center bg-red-900/10 p-8 rounded-2xl border border-red-900/30">
+                    <h4 class="text-xl font-bold text-red-500 mb-2">But here's what really sets us apart:</h4>
+                    <p class="text-neutral-300">
+                        This isn't just another course. It's a complete transformation ecosystem designed to take you from wherever you are to consistent $10K+ months.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="relative py-16 px-8 md:px-16 text-center border-y border-neutral-800 bg-neutral-900/30">
+            <div class="absolute top-8 left-1/2 -translate-x-1/2 text-red-500/10">
+                <i data-lucide="quote" width="60" height="60" class="fill-current"></i>
+            </div>
+            <p class="text-xl md:text-3xl font-medium leading-relaxed italic text-neutral-200 relative z-10 max-w-4xl mx-auto">
+                "Absolutely love being part of the inner circle. I've learnt so much about building a business and the community has been super insightful. This is the perfect place for anyone building or starting from scratch."
+            </p>
+            <div class="mt-8 flex items-center justify-center gap-2">
+                <div class="h-px w-8 bg-red-500"></div>
+                <p class="text-red-500 font-bold uppercase tracking-widest text-sm">Sai Chauhan, Inner Circle Member</p>
+                <div class="h-px w-8 bg-red-500"></div>
+            </div>
+        </div>
+
+        <section class="py-20 px-6 max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Still skeptical? These members were too...</h2>
+            <p class="text-center text-neutral-400 mb-12">Our members aren't special. They just followed the system:</p>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="glass-panel p-8 rounded-2xl text-center flex flex-col h-full">
+                    <div class="w-16 h-16 bg-neutral-800 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl font-bold text-neutral-600">A</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Andre</h4>
+                    <p class="text-sm text-neutral-500 mb-4 uppercase tracking-wider">From corporate vet medicine</p>
+                    <div class="mt-auto pt-4 border-t border-neutral-800">
+                        <p class="text-red-400 font-semibold">Signed $55K in contracts in just 5 months</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl text-center flex flex-col h-full">
+                    <div class="w-16 h-16 bg-neutral-800 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl font-bold text-neutral-600">C</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Charlie</h4>
+                    <p class="text-sm text-neutral-500 mb-4 uppercase tracking-wider">Unknown valuable skills</p>
+                    <div class="mt-auto pt-4 border-t border-neutral-800">
+                        <p class="text-red-400 font-semibold">Built a $12K+/month copywriting business</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl text-center flex flex-col h-full">
+                    <div class="w-16 h-16 bg-neutral-800 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl font-bold text-neutral-600">S</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Samuel</h4>
+                    <p class="text-sm text-neutral-500 mb-4 uppercase tracking-wider">Early Inner Circle Member</p>
+                    <div class="mt-auto pt-4 border-t border-neutral-800">
+                        <p class="text-red-400 font-semibold">Achieved the freedom he'd been chasing for years</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-neutral-400 max-w-2xl mx-auto">
+                Dozens more have quit their 9-5s, scaled past $10K/month, and built lives they actually love. These aren't outliers.
+            </p>
+        </section>
+
+        <section class="py-20 px-6 max-w-4xl mx-auto">
+            <div class="bg-gradient-to-b from-neutral-900 to-black p-8 md:p-16 rounded-3xl border border-neutral-800 text-center relative overflow-hidden">
+                <i data-lucide="shield-check" class="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 text-neutral-800/20 -mt-10 -z-0"></i>
+                
+                <div class="relative z-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">What If It Doesn’t Work?...</h2>
+                    <p class="text-neutral-400 mb-8">
+                        I get it. You've probably been burned before by programs that promised the world and delivered nothing but empty PDFs and generic advice.
+                    </p>
+
+                    <div class="bg-red-600 text-white p-6 rounded-xl shadow-lg transform -rotate-1 mb-8">
+                        <h3 class="text-2xl font-bold">If you don't make a return on your investment, you don't pay.</h3>
+                    </div>
+
+                    <div class="space-y-4 text-neutral-300 mb-10">
+                        <p class="font-semibold text-white">Read that again.</p>
+                        <p>This isn't some watered-down "30-day money-back if you don't like it" nonsense. This is us putting OUR money where our mouth is.</p>
+                    </div>
+
+                    <p class="text-xl font-bold mb-8 text-white">The only question left: If we're willing to take all the risk... what's stopping you?</p>
+                    
+                    <button class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 shadow-[0_0_20px_rgba(220,38,38,0.3)] inline-flex items-center gap-2">
+                        Enroll Now Risk-Free
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16">However, This Isn't For Everyone</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16">
+                <div class="glass-panel p-8 rounded-2xl border-l-4 border-green-500">
+                    <h3 class="text-2xl font-bold mb-6 text-green-500">This is for you if:</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You're tired of trading time for money</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You have skills (even if you don't think so)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You want a proven path, not a "scheme"</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You're ready to invest in yourself</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel p-8 rounded-2xl border-l-4 border-red-500">
+                    <h3 class="text-2xl font-bold mb-6 text-red-500">This ISN'T for you if:</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-red-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You're looking for overnight success without effort</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-red-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You're not willing to help others</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-red-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You want someone else to do the work</span>
+                        </li>
+                         <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-red-500 shrink-0 mt-1"></i>
+                            <span class="text-neutral-300">You're satisfied with your current situation</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+                "But wait, I have questions..."<br />
+                <span class="text-neutral-500 text-2xl">Frequently Asked Questions</span>
+            </h2>
+
+            <div class="space-y-4">
+                <div class="glass-panel rounded-lg overflow-hidden">
+                    <button class="w-full text-left p-6 flex items-center justify-between hover:bg-neutral-900 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-semibold text-lg">How is this different from other coaching programs?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-500 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content bg-black/20">
+                        <div class="p-6 text-neutral-400">
+                            While others push generic business models, we help you monetize YOUR unique skills using proven frameworks. No cookie-cutter approaches—just personalized strategies that work.
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-lg overflow-hidden">
+                    <button class="w-full text-left p-6 flex items-center justify-between hover:bg-neutral-900 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-semibold text-lg">I don't think I have any valuable skills. Can this still work?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-500 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content bg-black/20">
+                        <div class="p-6 text-neutral-400">
+                             Our Skill Calculator tool is specifically designed to help identify hidden strengths you didn't know were profitable. Every member starts somewhere—many thought the same thing.
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-lg overflow-hidden">
+                    <button class="w-full text-left p-6 flex items-center justify-between hover:bg-neutral-900 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-semibold text-lg">How quickly will I see results?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-500 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content bg-black/20">
+                        <div class="p-6 text-neutral-400">
+                            Members report gaining clarity and direction immediately. Financial results vary, but those who apply the system consistently often see their first clients within 30-60 days.
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-lg overflow-hidden">
+                    <button class="w-full text-left p-6 flex items-center justify-between hover:bg-neutral-900 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-semibold text-lg">How much time do I need to invest?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neutral-500 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content bg-black/20">
+                        <div class="p-6 text-neutral-400">
+                            The Kaizen approach is about sustainable progress, not grinding 16-hour days. Most members succeed with 1-2 focused hours daily.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 md:py-32 px-6 max-w-6xl mx-auto text-center">
+             <h2 class="text-4xl md:text-5xl font-bold mb-16">Will You Be Talking About This Opportunity... Or Taking It?</h2>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="p-8 rounded-2xl border border-neutral-800 opacity-50 hover:opacity-75 transition-opacity">
+                    <h3 class="text-xl font-bold text-neutral-400 mb-4">Option 1:</h3>
+                    <p class="text-neutral-500">Keep doing what you're doing. Stay stuck in the same cycles, hoping something magically changes.</p>
+                </div>
+                
+                <div class="p-8 rounded-2xl border-2 border-red-600 bg-red-900/10 shadow-[0_0_50px_rgba(220,38,38,0.1)]">
+                    <h3 class="text-xl font-bold text-white mb-4">Option 2:</h3>
+                    <p class="text-neutral-200">Join hundreds of members who've transformed their skills into thriving businesses using our proven framework with ZERO risk.</p>
+                </div>
+            </div>
+
+            <p class="text-2xl text-white font-medium mb-8 max-w-3xl mx-auto">
+                The Kaizen Inner Circle isn't just a program—it's your bridge from where you are to where you want to be.
+            </p>
+            
+            <div class="bg-neutral-900 p-6 rounded-lg inline-block mb-10 border border-red-900/30">
+                <div class="flex items-center gap-3 text-red-400 justify-center">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider">Limited Availability</p>
+                </div>
+                <p class="text-neutral-400 text-sm mt-2 max-w-md">
+                    We only work with serious action-takers who are ready to commit to their transformation.
+                </p>
+            </div>
+
+            <div class="block">
+                <button class="w-full md:w-auto px-16 py-6 text-xl bg-red-600 hover:bg-red-700 text-white font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                    Claim Your Spot Now
+                </button>
+            </div>
+        </section>
+
+        <footer class="py-12 text-center text-neutral-600 text-sm border-t border-neutral-900 bg-neutral-950">
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> The Kaizen Inner Circle. All rights reserved.</p>
+            <div class="mt-4 space-x-4">
+                <span class="cursor-pointer hover:text-neutral-400">Privacy Policy</span>
+                <span class="cursor-pointer hover:text-neutral-400">Terms of Service</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // FAQ Accordion Logic
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Toggle Content
+            content.classList.toggle('active');
+            
+            // Rotate Icon
+            if(content.classList.contains('active')){
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
